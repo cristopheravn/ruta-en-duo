@@ -50,3 +50,20 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 addEventListener('pointermove',function(e){m.x=75+856*e.clientX/innerWidth;m.y=229+566*e.clientY/innerHeight},{passive:true});
 requestAnimationFrame(function paso(t){l.x+=(m.x-l.x)*.12;l.y+=(m.y-l.y)*.12;pon((t*.14+scrollY*1.2)%729);requestAnimationFrame(paso)});
 })();
+
+// ---------- barritas de sonido (tu micrófono y tu pareja) ----------
+(function(){
+ const st=document.createElement('style');st.textContent='.medidor{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#C9CED6}.medidor span{width:92px;flex:none}.barra{flex:1;height:14px;border-radius:7px;background:#0E1013;border:1px solid #3A4049;overflow:hidden}.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3DDC84,#FFB020 70%,#FF4E45);border-radius:7px;transition:width .08s}';document.head.appendChild(st);
+ function fila(txt){const d=document.createElement('div');d.className='medidor';const s=document.createElement('span');s.textContent=txt;const b=document.createElement('div');b.className='barra';const i=document.createElement('i');b.appendChild(i);d.append(s,b);return [d,i]}
+ const [f1,b1]=fila('Tu micrófono'),[f2,b2]=fila('Tu pareja');
+ $('vozest').before(f1,f2);
+ let ctx=null;const medidas=new Map();
+ function analiza(stream){if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+  try{const src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=512;src.connect(an);return {an,buf:new Uint8Array(an.fftSize)}}catch(e){return null}}
+ function nivel(m){m.an.getByteTimeDomainData(m.buf);let s=0;for(const v of m.buf){const x=(v-128)/128;s+=x*x}return Math.min(1,Math.sqrt(s/m.buf.length)*4)}
+ function obt(stream){if(!stream)return null;if(!medidas.has(stream))medidas.set(stream,analiza(stream));return medidas.get(stream)}
+ setInterval(()=>{if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{});
+  const m=mic&&hablo?obt(mic):null;b1.style.width=(m?nivel(m)*100:0)+'%';
+  const a=document.querySelector('#audios audio');const r=a&&a.srcObject?obt(a.srcObject):null;b2.style.width=(r?nivel(r)*100:0)+'%'},90);
+ document.addEventListener('pointerdown',()=>{if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{})},{passive:true});
+})();
