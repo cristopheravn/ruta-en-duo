@@ -1,6 +1,6 @@
 // ---------- pantalla encendida ----------
 let wake=null;
-async function pidePantalla(){try{if('wakeLock' in navigator){wake=await navigator.wakeLock.request('screen');$('wl').textContent='Siempre encendida';$('wl').style.color='#3DDC84';wake.addEventListener('release',()=>{wake=null})}else throw 0}catch(e){$('wl').textContent='Ajusta tu teléfono para que no se bloquee';$('wl').style.color='#FFB020'}}
+async function pidePantalla(){try{if('wakeLock' in navigator){wake=await navigator.wakeLock.request('screen');$('wl').textContent='Siempre encendida';$('wl').style.color='#B5703F';wake.addEventListener('release',()=>{wake=null})}else throw 0}catch(e){$('wl').textContent='Ajusta tu teléfono para que no se bloquee';$('wl').style.color='#B8645C'}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('s-viaje').hidden&&!wake)pidePantalla()});
 
 // ---------- viaje ----------
