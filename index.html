@@ -127,6 +127,21 @@ input.t{width:100%;height:54px;padding:0 14px;border-radius:12px;border:1.5px so
       <div id="audios" hidden></div>
     </div>
 
+    <div class="card">
+      <div class="top"><div style="font-weight:600">Música</div><span class="sub" id="mvol">Igual para los dos</span></div>
+      <div id="yt"><div id="ytp"></div></div>
+      <div id="mnada" class="sub" style="text-align:center">Agrega un link de YouTube para empezar.</div>
+      <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="mtit"></div>
+      <div class="ctr">
+        <button id="bant" aria-label="Canción anterior"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button id="play" aria-label="Reproducir"></button>
+        <button id="bsig" aria-label="Siguiente canción"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      </div>
+      <label class="l" for="link">Agregar con link de YouTube</label>
+      <div class="fila"><input class="t" id="link" placeholder="Pega aquí el link" autocomplete="off"><button class="btn" id="bagregar" style="background:#FF4E45;color:#fff">Agregar</button></div>
+      <div id="lista"></div>
+    </div>
+
     <div id="mapcard">
       <div id="nav" hidden><div id="navi"></div><div style="flex:1;min-width:0"><div id="navd"></div><div id="navt"></div></div></div>
       <div id="mapbox">
@@ -149,21 +164,6 @@ input.t{width:100%;height:54px;padding:0 14px;border-radius:12px;border:1.5px so
         <div class="fila"><input class="t" id="dest" placeholder="Dirección o lugar" autocomplete="off" enterkeyhint="search"><button class="btn" id="bbuscar" style="background:#4C9BFF;color:#06121F;font-family:'Space Grotesk';font-size:17px;font-weight:700">Buscar</button></div>
         <div id="res"></div>
       </div>
-    </div>
-
-    <div class="card">
-      <div class="top"><div style="font-weight:600">Música</div><span class="sub" id="mvol">Igual para los dos</span></div>
-      <div id="yt"><div id="ytp"></div></div>
-      <div id="mnada" class="sub" style="text-align:center">Agrega un link de YouTube para empezar.</div>
-      <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="mtit"></div>
-      <div class="ctr">
-        <button id="bant" aria-label="Canción anterior"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-        <button id="play" aria-label="Reproducir"></button>
-        <button id="bsig" aria-label="Siguiente canción"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
-      </div>
-      <label class="l" for="link">Agregar con link de YouTube</label>
-      <div class="fila"><input class="t" id="link" placeholder="Pega aquí el link" autocomplete="off"><button class="btn" id="bagregar" style="background:#FF4E45;color:#fff">Agregar</button></div>
-      <div id="lista"></div>
     </div>
 
     <div class="card" style="font-size:14px">
