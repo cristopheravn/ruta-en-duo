@@ -53,7 +53,7 @@ requestAnimationFrame(function paso(t){l.x+=(m.x-l.x)*.12;l.y+=(m.y-l.y)*.12;pon
 
 // ---------- barritas de sonido (tu micrófono y tu pareja) ----------
 (function(){
- const st=document.createElement('style');st.textContent='.medidor{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#C9CED6}.medidor span{width:92px;flex:none}.barra{flex:1;height:14px;border-radius:7px;background:#0E1013;border:1px solid #3A4049;overflow:hidden}.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3DDC84,#FFB020 70%,#FF4E45);border-radius:7px;transition:width .08s}';document.head.appendChild(st);
+ const st=document.createElement('style');st.textContent='.medidor{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#5E4436}.medidor span{width:92px;flex:none}.barra{flex:1;height:14px;border-radius:7px;background:#F6EEE4;border:1px solid #CFA98B;overflow:hidden}.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F2D3B8,#D08A57 70%,#D9968F);border-radius:7px;transition:width .08s}';document.head.appendChild(st);
  function fila(txt){const d=document.createElement('div');d.className='medidor';const s=document.createElement('span');s.textContent=txt;const b=document.createElement('div');b.className='barra';const i=document.createElement('i');b.appendChild(i);d.append(s,b);return [d,i]}
  const [f1,b1]=fila('Tu micrófono'),[f2,b2]=fila('Tu pareja');
  $('vozest').before(f1,f2);
