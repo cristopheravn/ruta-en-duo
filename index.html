@@ -1,71 +1,71 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>Ruta en Dúo</title><meta name="theme-color" content="#0E1013"><link rel="manifest" href="manifest.json"><link rel="icon" href="icono.svg">
+<html lang="es"><head><meta charset="utf-8"><title>Otto</title><meta name="theme-color" content="#F6EEE4"><link rel="manifest" href="manifest.json"><link rel="icon" href="icono.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-:root{color-scheme:dark}
+:root{color-scheme:light}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html,body{margin:0;background:#0E1013;color:#F2F3F5;font:16px/1.45 Inter,system-ui,sans-serif}
+html,body{margin:0;background:#F6EEE4;color:#3B2A22;font:16px/1.45 Inter,system-ui,sans-serif}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid #FFB020;outline-offset:2px}
+:focus-visible{outline:3px solid #D08A57;outline-offset:2px}
 .app{max-width:520px;margin:0 auto;padding:28px 18px 110px;display:flex;flex-direction:column;gap:18px}
 h1,h2,.gro{font-family:'Space Grotesk',Inter,sans-serif;margin:0}
 h1{font-size:26px;line-height:1.1}h2{font-size:28px;line-height:1.15}
-.sub{font-size:14px;color:#A9AFB8}
+.sub{font-size:14px;color:#7A5C4C}
 .marca{display:flex;align-items:center;gap:12px}
 .big{display:flex;align-items:center;justify-content:center;gap:12px;min-height:72px;border-radius:18px;border:0;font:700 21px 'Space Grotesk',sans-serif;width:100%}
-.amar{background:#FFB020;color:#14110A}.osc{background:#171A1F;border:2px solid #3A4049;color:#F2F3F5}
-.card{background:#15181D;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
-label.l{font-size:15px;font-weight:600;color:#C9CED6}
-input.t{width:100%;height:54px;padding:0 14px;border-radius:12px;border:1.5px solid #3A4049;background:#0E1013;font-size:16px}
+.amar{background:#D08A57;color:#FFF8F1}.osc{background:#EFDDCB;border:2px solid #CFA98B;color:#3B2A22}
+.card{background:#EFDDCB;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+label.l{font-size:15px;font-weight:600;color:#5E4436}
+input.t{width:100%;height:54px;padding:0 14px;border-radius:12px;border:1.5px solid #CFA98B;background:#F6EEE4;font-size:16px}
 .fila{display:flex;gap:8px;align-items:center}.fila input.t{flex:1;min-width:0}
 .btn{min-height:52px;padding:0 16px;border-radius:12px;border:0;font-weight:600}
-.volver{align-self:flex-start;min-height:44px;border:0;background:none;color:#C9CED6;font-weight:500;padding:0}
+.volver{align-self:flex-start;min-height:44px;border:0;background:none;color:#5E4436;font-weight:500;padding:0}
 .cod{display:flex;justify-content:center;gap:10px}
-.cod div{width:68px;height:88px;border-radius:16px;background:#171A1F;border:2px solid #FFB020;display:grid;place-items:center;font:700 46px 'Space Grotesk',sans-serif}
+.cod div{width:68px;height:88px;border-radius:16px;background:#EFDDCB;border:2px solid #D08A57;display:grid;place-items:center;font:700 46px 'Space Grotesk',sans-serif}
 .teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.teclado button{height:62px;border-radius:14px;border:0;background:#1C2026;font:600 26px 'Space Grotesk',sans-serif}
-.err{color:#FF8589;font-size:14px;font-weight:600;margin:0}
-.ok{color:#3DDC84}
+.teclado button{height:62px;border-radius:14px;border:0;background:#E6CBB3;font:600 26px 'Space Grotesk',sans-serif}
+.err{color:#B8645C;font-size:14px;font-weight:600;margin:0}
+.ok{color:#D08A57}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pt{width:12px;height:12px;border-radius:50%;background:#3DDC84;display:inline-block;margin-right:8px}
-#mapcard{border-radius:18px;overflow:hidden;background:#15181D}
-#nav{display:flex;align-items:center;gap:14px;padding:12px 14px;background:#1F6F43}
+.pt{width:12px;height:12px;border-radius:50%;background:#D08A57;display:inline-block;margin-right:8px}
+#mapcard{border-radius:18px;overflow:hidden;background:#EFDDCB}
+#nav{display:flex;align-items:center;gap:14px;padding:12px 14px;background:#B5703F}
 #navi{width:54px;height:54px;flex:none;border-radius:12px;background:#ffffff22;display:grid;place-items:center}
 #navi svg{width:38px;height:38px}
 #navd{font:700 24px 'Space Grotesk',sans-serif;line-height:1.1;color:#fff}
-#navt{font-size:15px;color:#E6F7EE}
+#navt{font-size:15px;color:#FFF1E4}
 #mapbox{position:relative;height:44vh;min-height:260px;transition:height .3s}
 #mapbox.grande{height:78vh}
 #map{position:absolute;inset:0}
 .mb{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px;z-index:2}
-.mb button{width:48px;height:48px;border-radius:12px;border:0;background:#0E1013E6;display:grid;place-items:center;font:600 26px Inter,sans-serif}
-#centrar{position:absolute;left:10px;bottom:10px;z-index:2;min-height:48px;padding:0 16px;border-radius:24px;border:0;background:#4C9BFF;color:#06121F;font-weight:700}
-#mapmsg{position:absolute;left:10px;top:10px;right:70px;z-index:2;padding:8px 10px;border-radius:10px;background:#0E1013E6;font-size:13px;color:#C9CED6}
+.mb button{width:48px;height:48px;border-radius:12px;border:0;background:#F6EEE4E6;display:grid;place-items:center;font:600 26px Inter,sans-serif}
+#centrar{position:absolute;left:10px;bottom:10px;z-index:2;min-height:48px;padding:0 16px;border-radius:24px;border:0;background:#B5703F;color:#FFF8F1;font-weight:700}
+#mapmsg{position:absolute;left:10px;top:10px;right:70px;z-index:2;padding:8px 10px;border-radius:10px;background:#F6EEE4E6;font-size:13px;color:#5E4436}
 #eta{display:flex;align-items:center;gap:10px;padding:12px 14px}
-#etat{font:700 20px 'Space Grotesk',sans-serif;color:#3DDC84}
-.ib{width:52px;height:52px;flex:none;border-radius:14px;border:1.5px solid #3A4049;background:#1C2026;display:grid;place-items:center}
-.salir{min-height:52px;padding:0 14px;border-radius:14px;border:1.5px solid #E5484D;background:none;color:#FF8589;font-weight:600}
-#res button{display:block;width:100%;text-align:left;min-height:48px;padding:10px 12px;border:0;border-radius:12px;background:#1C2026;margin-top:6px}
+#etat{font:700 20px 'Space Grotesk',sans-serif;color:#D08A57}
+.ib{width:52px;height:52px;flex:none;border-radius:14px;border:1.5px solid #CFA98B;background:#E6CBB3;display:grid;place-items:center}
+.salir{min-height:52px;padding:0 14px;border-radius:14px;border:1.5px solid #D9968F;background:none;color:#B8645C;font-weight:600}
+#res button{display:block;width:100%;text-align:left;min-height:48px;padding:10px 12px;border:0;border-radius:12px;background:#E6CBB3;margin-top:6px}
 #yt{width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
 #yt iframe{width:100%;height:100%;border:0}
 .ctr{display:flex;align-items:center;justify-content:center;gap:18px}
-.ctr button{width:56px;height:56px;border-radius:50%;border:0;background:#1C2026;display:grid;place-items:center}
-.ctr #play{width:72px;height:72px;background:#FFB020;color:#14110A}
-#lista button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:12px;background:#1C2026;text-align:left;margin-top:6px}
-#lista button.on{background:#2A2111}
-#lista .n{width:22px;font-weight:700;color:#8A919B}#lista button.on .n{color:#FFB020}
+.ctr button{width:56px;height:56px;border-radius:50%;border:0;background:#E6CBB3;display:grid;place-items:center}
+.ctr #play{width:72px;height:72px;background:#D08A57;color:#FFF8F1}
+#lista button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:12px;background:#E6CBB3;text-align:left;margin-top:6px}
+#lista button.on{background:#F2D3B8}
+#lista .n{width:22px;font-weight:700;color:#9A7A68}#lista button.on .n{color:#D08A57}
 #lista .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fin{min-height:56px;border-radius:16px;border:2px solid #E5484D;background:none;color:#FF8589;font-weight:600;width:100%}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:calc(100% - 140px);padding:12px 16px;border-radius:12px;background:#F2F3F5;color:#14110A;font-weight:600;z-index:20}
-[data-firma]{position:fixed;right:14px;bottom:14px;width:72px;z-index:10;pointer-events:none}
+.fin{min-height:56px;border-radius:16px;border:2px solid #D9968F;background:none;color:#B8645C;font-weight:600;width:100%}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:calc(100% - 140px);padding:12px 16px;border-radius:12px;background:#3B2A22;color:#FFF8F1;font-weight:600;z-index:20}
+[data-firma]{filter:drop-shadow(0 1px 2px #7A5C4C99);position:fixed;right:14px;bottom:14px;width:72px;z-index:10;pointer-events:none}
 .maplibregl-ctrl-attrib{font-size:10px}
 .mic{display:flex;align-items:center;justify-content:center;gap:12px;min-height:88px;border-radius:22px;border:0;font:700 22px 'Space Grotesk',sans-serif;width:100%;transition:background .2s}
-.mic.on{background:#3DDC84;color:#06210F}.mic.off{background:#1C2026;color:#F2F3F5;border:2px solid #E5484D}
+.mic.on{background:#D08A57;color:#FFF8F1}.mic.off{background:#E6CBB3;color:#3B2A22;border:2px solid #D9968F}
 </style></head>
 <body>
 <div class="app">
@@ -73,15 +73,15 @@ input.t{width:100%;height:54px;padding:0 14px;border-radius:12px;border:1.5px so
 <section id="s-inicio">
   <div style="display:flex;flex-direction:column;gap:24px">
     <div class="marca">
-      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFB020" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 10h5l2.5 6.5M14 10l-1.5-3H10M16.5 16.5 19 9h-3"/></svg>
-      <div><h1>Ruta en Dúo</h1><div class="sub">GPS con voz y música para los dos</div></div>
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#D08A57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 10h5l2.5 6.5M14 10l-1.5-3H10M16.5 16.5 19 9h-3"/></svg>
+      <div><h1>Otto</h1><div class="sub">GPS con voz y música para los dos</div></div>
     </div>
     <div><label class="l" for="nom">Tu nombre</label><input class="t" id="nom" maxlength="30" autocomplete="given-name" style="margin-top:6px"></div>
     <button class="big amar" id="bcrear"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Crear viaje</button>
     <button class="big osc" id="bunir"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>Unirme con código</button>
     <p class="err" id="e-inicio" hidden></p>
-    <div class="card" style="font-size:14px;color:#C9CED6">
-      <div style="font-weight:600;color:#F2F3F5">Antes de salir</div>
+    <div class="card" style="font-size:14px;color:#5E4436">
+      <div style="font-weight:600;color:#3B2A22">Antes de salir</div>
       <div>Deja la app abierta y el teléfono cargando: la pantalla se mantiene encendida durante el viaje.</div>
       <div>Conecten el intercomunicador del casco al teléfono por Bluetooth: por ahí hablan entre ustedes, suena la música y la voz del GPS.</div><div>Cuando la página pida el micrófono y la ubicación, toquen Permitir.</div>
     </div>
@@ -96,7 +96,7 @@ input.t{width:100%;height:54px;padding:0 14px;border-radius:12px;border:1.5px so
     <div class="cod" id="codbox"></div>
     <button class="btn osc" id="bwsp" style="border-radius:14px">Enviar por WhatsApp</button>
     <div class="card" style="flex-direction:row;align-items:center;gap:14px">
-      <span class="pt" style="background:#FFB020;box-shadow:0 0 0 6px #FFB02033;margin:0 4px"></span>
+      <span class="pt" style="background:#D08A57;box-shadow:0 0 0 6px #D08A5733;margin:0 4px"></span>
       <div><div style="font-weight:600" id="esperatxt">Esperando a tu pareja…</div><div class="sub">Cuando entre, pasan al viaje solos</div></div>
     </div>
     <button class="big osc" id="bsolo" style="min-height:60px;font-size:18px">Empezar sin esperar</button>
@@ -138,7 +138,7 @@ input.t{width:100%;height:54px;padding:0 14px;border-radius:12px;border:1.5px so
         <button id="bsig" aria-label="Siguiente canción"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
       </div>
       <label class="l" for="link">Agregar con link de YouTube</label>
-      <div class="fila"><input class="t" id="link" placeholder="Pega aquí el link" autocomplete="off"><button class="btn" id="bagregar" style="background:#FF4E45;color:#fff">Agregar</button></div>
+      <div class="fila"><input class="t" id="link" placeholder="Pega aquí el link" autocomplete="off"><button class="btn" id="bagregar" style="background:#D9968F;color:#fff">Agregar</button></div>
       <div id="lista"></div>
     </div>
 
@@ -161,13 +161,13 @@ input.t{width:100%;height:54px;padding:0 14px;border-radius:12px;border:1.5px so
       </div>
       <div id="buscador" style="padding:14px;display:flex;flex-direction:column;gap:8px">
         <label class="l" for="dest">¿A dónde van?</label>
-        <div class="fila"><input class="t" id="dest" placeholder="Dirección o lugar" autocomplete="off" enterkeyhint="search"><button class="btn" id="bbuscar" style="background:#4C9BFF;color:#06121F;font-family:'Space Grotesk';font-size:17px;font-weight:700">Buscar</button></div>
+        <div class="fila"><input class="t" id="dest" placeholder="Dirección o lugar" autocomplete="off" enterkeyhint="search"><button class="btn" id="bbuscar" style="background:#B5703F;color:#FFF8F1;font-family:'Space Grotesk';font-size:17px;font-weight:700">Buscar</button></div>
         <div id="res"></div>
       </div>
     </div>
 
     <div class="card" style="font-size:14px">
-      <div class="top"><span>Pantalla</span><span id="wl" style="font-weight:600;color:#A9AFB8">—</span></div>
+      <div class="top"><span>Pantalla</span><span id="wl" style="font-weight:600;color:#7A5C4C">—</span></div>
     </div>
     <button class="fin" id="bterminar">Terminar viaje</button>
   </div>
@@ -176,8 +176,8 @@ input.t{width:100%;height:54px;padding:0 14px;border-radius:12px;border:1.5px so
 <div id="toast" hidden></div>
 <div data-firma></div>
 
-<script src="a1.js?v=2"></script>
-<script src="a2.js?v=2"></script>
-<script src="a3.js?v=2"></script>
+<script src="a1.js?v=3"></script>
+<script src="a2.js?v=3"></script>
+<script src="a3.js?v=3"></script>
 
 </body></html>
